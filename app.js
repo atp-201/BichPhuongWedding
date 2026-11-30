@@ -1,8 +1,3 @@
-/**
- * ============================================================================
- * THIỆP CƯỚI LONG PHỤNG ĐỎ (V3) — INTERACTIVE LOGIC
- * ============================================================================
- */
 (() => {
   "use strict";
 
@@ -11,9 +6,6 @@
 
   const $ = (id) => document.getElementById(id);
 
-  /* ==========================================================================
-     TIỆN ÍCH CHUNG (TOAST, ESCAPE HTML, FORMAT THỜI GIAN)
-     ========================================================================== */
   const toastEl = $("toast");
   let toastTimer = null;
 
@@ -38,20 +30,15 @@
     }
   }
 
-  /* ==========================================================================
-     1. ĐỔ DỮ LIỆU TỪ CONFIG.JS LÊN GIAO DIỆN
-     ========================================================================== */
   function hydrateContent() {
     document.title = CONFIG.pageTitle || "Thiệp Cưới Long Phụng";
 
-    // Bìa phong bì
     setText("coverGroomName", CONFIG.couple.groomShortName);
     setText("coverBrideName", CONFIG.couple.brideShortName);
     setText("coverDate", CONFIG.couple.coverDateText);
     setText("coverInviteLabel", CONFIG.couple.coverInviteLabel);
     setText("openInviteBtn", CONFIG.couple.coverButtonText);
 
-    // Hero
     setText("heroGroomShort", CONFIG.couple.groomShortName);
     setText("heroBrideShort", CONFIG.couple.brideShortName);
     const heroPhotoImg = $("heroPhotoImg");
@@ -59,7 +46,6 @@
       heroPhotoImg.setAttribute("href", CONFIG.heroPhoto);
     }
 
-    // Gia đình hai bên
     setText("groomFamilyTitle", CONFIG.families.groom.title);
     setText("groomFather", CONFIG.families.groom.father);
     setText("groomMother", CONFIG.families.groom.mother);
@@ -70,13 +56,11 @@
     setText("brideMother", CONFIG.families.bride.mother);
     setText("brideAddress", CONFIG.families.bride.address);
 
-    // Tên đầy đủ & thứ bậc
     setText("groomFullName", CONFIG.couple.groomFullName);
     setText("groomOrder", CONFIG.couple.groomOrder);
     setText("brideFullName", CONFIG.couple.brideFullName);
     setText("brideOrder", CONFIG.couple.brideOrder);
 
-    // Lễ thành hôn
     setText("ceremonySubtitle", CONFIG.ceremony.subtitle);
     setText("ceremonyTimeLabel", CONFIG.ceremony.timeLabel);
     setText("ceremonyWeekday", CONFIG.ceremony.weekday);
@@ -85,7 +69,6 @@
     setText("ceremonyYear", CONFIG.ceremony.year);
     setText("ceremonyLunar", CONFIG.ceremony.lunarDate);
 
-    // Tiệc cưới
     setText("receptionSubtitle", CONFIG.reception.subtitle);
     setText("receptionTime", CONFIG.reception.time);
     setText("receptionWeekday", CONFIG.reception.weekday);
@@ -95,7 +78,6 @@
     setText("welcomeTimeVal", CONFIG.reception.welcomeTime);
     setText("partyTimeVal", CONFIG.reception.partyTime);
 
-    // Link Thêm vào Google Calendar
     const gcal = CONFIG.reception.googleCalendar;
     const addCalLink = $("addToCalendarLink");
     if (addCalLink && gcal) {
@@ -109,7 +91,6 @@
       addCalLink.href = `https://www.google.com/calendar/render?${params.toString()}`;
     }
 
-    // Địa điểm & Google Maps
     setText("venueAddress", CONFIG.venue.address);
     const mapIframe = $("venueMapIframe");
     if (mapIframe && CONFIG.venue.mapQuery) {
@@ -122,7 +103,6 @@
         `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(CONFIG.venue.address)}`;
     }
 
-    // Lịch trình ngày cưới
     const timeline = $("scheduleTimeline");
     if (timeline && Array.isArray(CONFIG.schedule)) {
       timeline.innerHTML = "";
@@ -147,14 +127,10 @@
       });
     }
 
-    // Chân trang
     setText("footerMessage", CONFIG.footerText);
     setText("footerCredit", CONFIG.footerCredit);
   }
 
-  /* ==========================================================================
-     2. VẼ LỊCH THÁNG TỰ ĐỘNG & TRÁI TIM NGÀY CƯỚI
-     ========================================================================== */
   function renderCalendar() {
     const { year, month, highlightDay } = CONFIG.reception.calendar;
     setText("calendarTitle", `Tháng ${month} / ${year}`);
@@ -163,7 +139,6 @@
     if (!container) return;
     container.innerHTML = "";
 
-    // JS getDay(): CN=0, T2=1..T7=6 -> chuyển về T2=0..CN=6
     const firstDayIndex = (new Date(year, month - 1, 1).getDay() + 6) % 7;
     const totalDays = new Date(year, month, 0).getDate();
 
@@ -192,9 +167,6 @@
     }
   }
 
-  /* ==========================================================================
-     3. LỚP NỀN LONG - PHỤNG PARALLAX
-     ========================================================================== */
   function setupParallaxBackground() {
     const track = $("parallaxTrack");
     const root = $("invitationRoot");
@@ -242,9 +214,6 @@
     );
   }
 
-  /* ==========================================================================
-     4. NHẠC NỀN (AUTO-PLAY KHI MỞ THIỆP & NÚT ĐIỀU KHIỂN)
-     ========================================================================== */
   const bgMusic = $("bgMusic");
   const musicBtn = $("musicToggleBtn");
   let isMusicPlaying = false;
@@ -287,9 +256,6 @@
     });
   }
 
-  /* ==========================================================================
-     5. MÀN HÌNH PHONG BÌ MỞ ĐẦU & HIỆU ỨNG MỞ THIỆP
-     ========================================================================== */
   function setupEnvelope() {
     const overlay = $("envelopeOverlay");
     const ambientWrap = $("ambientParticles");
@@ -297,7 +263,6 @@
     const openBtn = $("openInviteBtn");
     if (!overlay) return;
 
-    // Cho phép bỏ qua bìa nếu mở URL với ?open=1
     const params = new URLSearchParams(window.location.search);
     if (params.get("open") === "1") {
       overlay.classList.add("is-hidden");
@@ -307,7 +272,6 @@
 
     document.body.classList.add("is-locked");
 
-    // Tạo 14 chữ Song Hỷ bay lơ lửng
     if (ambientWrap) {
       const colors = ["#FFD4A8", "#FFBE89", "#FF9B4A", "#F6B484"];
       for (let i = 0; i < 14; i++) {
@@ -330,10 +294,8 @@
       if (opened) return;
       opened = true;
 
-      // Phát nhạc nền ngay trong cử chỉ bấm của người dùng
       playMusic(true);
 
-      // Tạo hiệu ứng bung hạt Song Hỷ vàng
       if (burstWrap) {
         for (let i = 0; i < 18; i++) {
           const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.25;
@@ -361,9 +323,6 @@
     }
   }
 
-  /* ==========================================================================
-     6. ALBUM ẢNH 3D COVERFLOW CAROUSEL
-     ========================================================================== */
   function setupCoverflowAlbum() {
     const stage = $("coverflowStage");
     const prevBtn = $("albumPrevBtn");
@@ -446,7 +405,6 @@
     if (prevBtn) prevBtn.addEventListener("click", () => goTo(activeIndex - 1));
     if (nextBtn) nextBtn.addEventListener("click", () => goTo(activeIndex + 1));
 
-    // Hỗ trợ vuốt cảm ứng (mobile & trackpad)
     let startX = 0;
     let isPointerDown = false;
     stage.addEventListener("pointerdown", (e) => {
@@ -469,9 +427,6 @@
     updateSlides();
   }
 
-  /* ==========================================================================
-     7. HIỆU ỨNG HIỆN DẦN KHI CUỘN (SCROLL REVEAL)
-     ========================================================================== */
   function setupScrollReveal() {
     const nodes = document.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window)) {
@@ -494,9 +449,6 @@
     nodes.forEach((el) => observer.observe(el));
   }
 
-  /* ==========================================================================
-     8. QUẢN LÝ MODAL (RSVP, GỢI Ý LỜI CHÚC, HỘP QUÀ MỪNG)
-     ========================================================================== */
   function openModal(id) {
     const modal = $(id);
     if (!modal) return;
@@ -565,9 +517,6 @@
     return null;
   }
 
-  /* ==========================================================================
-     9. RSVP MODAL (XÁC NHẬN THAM DỰ — HỖ TRỢ LƯU GOOGLE SHEET)
-     ========================================================================== */
   function setupRsvpModal() {
     const trigger = $("openRsvpBtn");
     const form = $("rsvpForm");
@@ -655,9 +604,6 @@
     }
   }
 
-  /* ==========================================================================
-     10. SỔ LƯU BÚT (GOOGLE SHEET + DỰ PHÒNG LOCAL) & MODAL GỢI Ý LỜI CHÚC
-     ========================================================================== */
   function setupGuestbook() {
     const STORAGE_KEY = "thiep_longphung_wishes_v1";
 
@@ -698,7 +644,6 @@
           remoteWishes = list;
         }
       } catch (_) {
-        // Giữ nguyên dữ liệu dự phòng nếu lỗi mạng
       } finally {
         isLoadingRemote = false;
         renderWishes();
@@ -813,7 +758,6 @@
       });
     }
 
-    // Modal Gợi ý lời chúc
     let suggestOffset = 0;
     function renderSuggestions() {
       if (!suggestList) return;
@@ -857,9 +801,6 @@
     }
   }
 
-  /* ==========================================================================
-     11. HỘP QUÀ MỪNG (GIFT BOX QR MODAL + VIETQR + FALLBACK CANVAS + LƯU QR)
-     ========================================================================== */
   function drawFallbackQr(canvas, seedText) {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -872,7 +813,6 @@
     ctx.fillRect(0, 0, size, size);
     ctx.fillStyle = "#111111";
 
-    // 3 ô định vị góc chuẩn QR
     function drawFinder(gx, gy) {
       for (let r = 0; r < 7; r++) {
         for (let c = 0; c < 7; c++) {
@@ -889,7 +829,6 @@
     drawFinder(modules - 7, 0);
     drawFinder(0, modules - 7);
 
-    // Hash đơn giản để vẽ họa tiết ổn định theo STK
     let hash = 2166136261;
     for (let i = 0; i < seedText.length; i++) {
       hash ^= seedText.charCodeAt(i);
@@ -959,7 +898,6 @@
       setText(side.accId, info.accountNumber);
       setText(side.ownerId, info.accountName);
 
-      // Sao chép nhanh số tài khoản khi bấm
       const accEl = $(side.accId);
       if (accEl) {
         accEl.title = "Bấm để sao chép số tài khoản";
@@ -1013,7 +951,6 @@
               return;
             }
           } catch (_) {
-            // Dự phòng tải từ canvas nếu CORS chặn fetch
           }
 
           if (canvas) {
@@ -1033,9 +970,6 @@
     }
   }
 
-  /* ==========================================================================
-     KHỞI TẠO TOÀN BỘ ỨNG DỤNG
-     ========================================================================== */
   hydrateContent();
   renderCalendar();
   setupParallaxBackground();

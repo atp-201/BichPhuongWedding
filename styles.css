@@ -1,8 +1,3 @@
-/* ============================================================================
-   THIỆP CƯỚI LONG PHỤNG ĐỎ (V3) — STYLESHEET
-   Màu chủ đạo: Đỏ Thẫm Hoàng Gia (#7A0014) & Vàng Đào Champagne (#FFBE89)
-   ============================================================================ */
-
 :root {
   --crimson: #7A0014;
   --crimson-dark: #5a0009;
@@ -68,9 +63,6 @@ a {
   color: inherit;
 }
 
-/* ============================================================================
-   1. MÀN HÌNH PHONG BÌ MỞ ĐẦU (ENVELOPE OVERLAY)
-   ============================================================================ */
 .envelope-overlay {
   position: fixed;
   inset: 0;
@@ -90,7 +82,6 @@ a {
   pointer-events: none;
 }
 
-/* Hạt Song Hỷ bay lơ lửng */
 .ambient-particles,
 .burst-particles {
   position: absolute;
@@ -148,7 +139,6 @@ a {
   }
 }
 
-/* Phong bì trung tâm */
 .envelope-card {
   position: relative;
   width: min(92vw, 560px);
@@ -197,7 +187,6 @@ a {
   text-align: center;
 }
 
-/* Con dấu Song Hỷ phát sáng */
 .envelope-seal {
   position: relative;
   width: 78px;
@@ -324,7 +313,6 @@ a {
   transform: scale(0.98);
 }
 
-/* Hiệu ứng mở phong bì */
 .envelope-overlay.is-opening .seal-img {
   animation: sealBreak 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -369,9 +357,6 @@ a {
   }
 }
 
-/* ============================================================================
-   2. BỐ CỤC CHÍNH & NỀN LONG PHỤNG PARALLAX
-   ============================================================================ */
 .page-shell {
   width: 100%;
   display: flex;
@@ -442,7 +427,6 @@ a {
   padding: 52px 24px;
 }
 
-/* Hiệu ứng hiện dần khi cuộn */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -454,9 +438,6 @@ a {
   transform: translateY(0);
 }
 
-/* ============================================================================
-   TIÊU ĐỀ MỤC (CÓ KHUNG & KHÔNG KHUNG)
-   ============================================================================ */
 .framed-heading {
   display: inline-flex;
   align-items: center;
@@ -492,9 +473,6 @@ a {
   margin-bottom: 18px;
 }
 
-/* ============================================================================
-   SECTION 1: HERO / BANNER
-   ============================================================================ */
 .hero-section {
   padding-top: 44px;
   padding-bottom: 42px;
@@ -574,9 +552,6 @@ a {
   50% { transform: translateY(-6px) scaleX(-1) rotate(13deg); }
 }
 
-/* ============================================================================
-   SECTION 2: THÔNG TIN LỄ CƯỚI
-   ============================================================================ */
 .families-grid {
   width: 100%;
   max-width: 680px;
@@ -721,9 +696,6 @@ a {
   margin-top: 2px;
 }
 
-/* ============================================================================
-   SECTION 3: ALBUM ẢNH — 3D COVERFLOW CAROUSEL
-   ============================================================================ */
 .album-section {
   padding-left: 0;
   padding-right: 0;
@@ -825,9 +797,6 @@ a {
   color: var(--gold-soft);
 }
 
-/* ============================================================================
-   SECTION 4: THÔNG TIN TIỆC CƯỚI & LỊCH THÁNG
-   ============================================================================ */
 .reception-subtitle {
   font-size: clamp(15px, 2.6vw, 20px);
   letter-spacing: 0.06em;
@@ -873,7 +842,6 @@ a {
   color: var(--gold);
 }
 
-/* Lịch Tháng Khung Cổ Điển */
 .calendar-frame {
   position: relative;
   width: min(92vw, 420px);
@@ -997,9 +965,6 @@ a {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
-/* ============================================================================
-   SECTION 5: ĐỊA ĐIỂM & GOOGLE MAPS
-   ============================================================================ */
 .venue-address {
   font-size: clamp(15px, 2.3vw, 18px);
   color: var(--gold-soft);
@@ -1049,9 +1014,6 @@ a {
   height: 17px;
 }
 
-/* ============================================================================
-   SECTION 6: LỊCH TRÌNH NGÀY CƯỚI
-   ============================================================================ */
 .schedule-stage {
   position: relative;
   width: 100%;
@@ -1147,9 +1109,6 @@ a {
   color: var(--gold);
 }
 
-/* ============================================================================
-   SECTION 8: SỔ LƯU BÚT (GUESTBOOK)
-   ============================================================================ */
 .wish-form-card {
   width: 100%;
   max-width: 600px;
@@ -1295,9 +1254,6 @@ a {
   word-break: break-word;
 }
 
-/* ============================================================================
-   SECTION 9: HỘP QUÀ MỪNG (GIFT BOX)
-   ============================================================================ */
 .gift-section {
   padding-top: 38px;
   padding-bottom: 34px;
@@ -1320,7 +1276,6 @@ a {
   width: clamp(230px, 52vw, 310px);
   height: auto;
   border-radius: 20px;
-  /* Hòa quyện mềm rìa vào nền đỏ thẫm #7A0014 */
   -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 50%, transparent 74%);
   mask-image: radial-gradient(circle at 50% 50%, #000 50%, transparent 74%);
   animation: giftBob 3.2s ease-in-out infinite;
@@ -1376,9 +1331,6 @@ a {
   letter-spacing: 0.04em;
 }
 
-/* ============================================================================
-   SECTION 10: FOOTER
-   ============================================================================ */
 .footer-section {
   padding-top: 20px;
   padding-bottom: 56px;
@@ -1399,9 +1351,6 @@ a {
   letter-spacing: 0.04em;
 }
 
-/* ============================================================================
-   3. NÚT NHẠC NỀN NỔI (FLOATING MUSIC DISC)
-   ============================================================================ */
 .music-fab {
   position: fixed;
   right: 22px;
@@ -1485,9 +1434,6 @@ a {
   50% { height: 18px; }
 }
 
-/* ============================================================================
-   4. CÁC MODAL (RSVP, AI WISH SUGGESTIONS, GIFT BOX QR)
-   ============================================================================ */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1525,7 +1471,6 @@ a {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Modal nền trắng (RSVP & Gợi ý lời chúc) */
 .modal-card--light {
   max-width: 460px;
   background: #ffffff;
@@ -1691,7 +1636,6 @@ a {
   cursor: not-allowed;
 }
 
-/* Modal Gợi ý lời chúc */
 .suggest-list {
   display: flex;
   flex-direction: column;
@@ -1754,7 +1698,6 @@ a {
   cursor: pointer;
 }
 
-/* Modal Hộp Quà Mừng (Header vàng đào, thân đỏ thẫm) */
 .modal-card--gift {
   max-width: 650px;
   background: var(--crimson);
@@ -1892,9 +1835,6 @@ a {
   height: 15px;
 }
 
-/* ============================================================================
-   TOAST THÔNG BÁO
-   ============================================================================ */
 .toast {
   position: fixed;
   left: 50%;
@@ -1921,9 +1861,6 @@ a {
   transform: translate(-50%, 0);
 }
 
-/* ============================================================================
-   RESPONSIVE MOBILE
-   ============================================================================ */
 @media (max-width: 767px) {
   body {
     background-color: var(--crimson);

@@ -1,14 +1,6 @@
-/**
- * ============================================================================
- * CẤU HÌNH THIỆP CƯỚI LONG PHỤNG ĐỎ (V3)
- * Chỉ cần chỉnh sửa thông tin trong file này, giao diện sẽ tự động cập nhật!
- * ============================================================================
- */
 window.WEDDING_CONFIG = {
-  // Tiêu đề tab trình duyệt
   pageTitle: "P_P WEDDING",
 
-  // Thông tin Cô Dâu & Chú Rể
   couple: {
     groomShortName: "Bích Phương",
     brideShortName: "Thiên Phước",
@@ -16,13 +8,11 @@ window.WEDDING_CONFIG = {
     brideFullName: "Âu Thiên Phước",
     groomOrder: "QUÝ NỮ",
     brideOrder: "QUÝ NAM",
-    // Ngày hiển thị trên bìa phong bì mở đầu
     coverDateText: "27 tháng 12, 2026",
     coverInviteLabel: "Thân Mời",
     coverButtonText: "Mở thiệp",
   },
 
-  // Thông tin Hai Bên Gia Đình (Nhà Trai - Trái, Nhà Gái - Phải)
   families: {
     groom: {
       title: "Ông Bà",
@@ -38,7 +28,6 @@ window.WEDDING_CONFIG = {
     },
   },
 
-  // Thông tin Lễ Thành Hôn (Lễ Cưới)
   ceremony: {
     subtitle: "LỄ THÀNH HÔN ĐƯỢC CỬ HÀNH TẠI TƯ GIA",
     timeLabel: "VÀO LÚC 09:00",
@@ -49,7 +38,6 @@ window.WEDDING_CONFIG = {
     lunarDate: "(Tức ngày 19 tháng 11 năm Bính Ngọ)",
   },
 
-  // Thông tin Tiệc Cưới & Lịch Tháng
   reception: {
     subtitle: "TIỆC CƯỚI SẼ DIỄN RA VÀO LÚC:",
     time: "11h00",
@@ -59,13 +47,11 @@ window.WEDDING_CONFIG = {
     lunarDate: "(Tức ngày 19 tháng 11 năm Bính Ngọ)",
     welcomeTime: "10:00",
     partyTime: "11:00",
-    // Cấu hình Lịch Tháng tự động vẽ (month: 1-12)
     calendar: {
       year: 2026,
       month: 12,
       highlightDay: 27,
     },
-    // Thông tin thêm vào Google Calendar (định dạng YYYYMMDDTHHMMSS)
     googleCalendar: {
       title: "Tiệc Cưới Bích Phương & Thiên Phước",
       start: "20261227T110000",
@@ -74,23 +60,17 @@ window.WEDDING_CONFIG = {
     },
   },
 
-  // Địa điểm tổ chức & Google Maps
   venue: {
     address: "Trung Hiếu, Xuân Lộc, Đồng Nai",
-    // Tọa độ chính xác từ link Google Maps của bạn (10°57'44.8"N 107°27'43.7"E)
     mapQuery: "10.962433,107.462141",
-    // Link chỉ đường Google Maps khi bấm nút "Chỉ đường"
     directionsUrl: "https://maps.app.goo.gl/k9YHDFgqe6Xuyj7K9",
   },
 
-  // Lịch trình ngày cưới
   schedule: [
     { time: "10:00", title: "Đón khách" },
     { time: "11:00", title: "Khai tiệc" },
   ],
 
-  // Ảnh chính (Hero) & Album Ảnh 3D Coverflow
-  // Bạn có thể thay bằng đường dẫn ảnh trong thư mục assets/photos/ hoặc link URL ảnh
   heroPhoto: "assets/photos/photo-1.jpg",
   albumPhotos: [
     { src: "assets/photos/photo-1.jpg", alt: "Ảnh cưới Bích Phương & Thiên Phước 1" },
@@ -110,14 +90,10 @@ window.WEDDING_CONFIG = {
     { src: "assets/photos/photo-15.jpg", alt: "Ảnh cưới Bích Phương & Thiên Phước 15" },
   ],
 
-  // Nhạc nền (đặt file mp3 trong thư mục assets/)
   musicUrl: "assets/music.mp3",
 
-  // URL Google Apps Script Web App để lưu Xác nhận tham dự & Sổ lưu bút về Google Sheet
-  // (Xem hướng dẫn 5 bước trong file HUONG-DAN-GOOGLE-SHEET.md; để trống "" nếu chỉ chạy lưu tạm trên máy)
   googleSheetApiUrl: "https://script.google.com/macros/s/AKfycbwIi1fYME-qVSqtl9teXXI3Gq3o8WtedAVt40KpNhaa_yK30eDFS46Db6vLim3gGX_8/exec",
 
-  // Sổ Lưu Bút: Lời chúc mặc định ban đầu (chỉ dùng dự phòng khi chưa nối Google Sheet)
   initialWishes: [
     {
       name: "Gia đình cô Lan",
@@ -136,7 +112,6 @@ window.WEDDING_CONFIG = {
     },
   ],
 
-  // Danh sách lời chúc gợi ý (khi bấm nút đũa thần 🪄)
   wishSuggestions: [
     "Chúc vợ chồng mới cưới luôn gặp may mắn, sức khỏe và thành công.",
     "Chúc hai bạn luôn tràn ngập yêu thương và hạnh phúc trong suốt quãng đời còn lại.",
@@ -150,8 +125,6 @@ window.WEDDING_CONFIG = {
     "Một chương mới tuyệt đẹp đã mở ra. Chúc gia đình nhỏ luôn ấm áp, sum vầy và hạnh phúc!",
   ],
 
-  // Hộp Quà Mừng (Tự động tạo VietQR theo mã ngân hàng + số tài khoản, hoặc điền customQrImage nếu có ảnh QR riêng)
-  // Mã ngân hàng VietQR phổ biến: BIDV, VCB, TCB, MB, ACB, VPB, TPB, VIB, ICB (VietinBank), AGRB...
   giftBox: {
     bride: {
       heading: "Cô Dâu - BICH PHUONG",
@@ -163,7 +136,6 @@ window.WEDDING_CONFIG = {
     },
   },
 
-  // Lời kết chân trang
   footerText: "Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!",
   footerCredit: "♡ Long Phụng Sum Vầy",
 };
