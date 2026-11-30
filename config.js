@@ -113,7 +113,7 @@ window.WEDDING_CONFIG = {
 
   wishSuggestions: [
     "Chúc vợ chồng mới cưới luôn gặp may mắn, sức khỏe và thành công.",
-    "Chúc hai bạn luôn tràn ngập yêu thương và hạnh phúc trong suốt quãng đời còn lại.",
+    "Chúc hai bạn luôn tràn ngập yêu thương và hạnh phúc.",
     "Chúc hai bạn sớm có những thiên thần nhỏ làm cho mái nhà thêm rộn ràng.",
     "Mong rằng tình yêu của hai bạn là nguồn sức mạnh vượt qua mọi thử thách.",
     "Mong hai bạn xây dựng một mái ấm tràn đầy tiếng cười và niềm vui.",
