@@ -126,7 +126,7 @@ window.WEDDING_CONFIG = {
 
   giftBox: {
     bride: {
-      heading: "BÍCH PHƯƠNG",
+      heading: "Cô Dâu - BICH PHUONG",
       bankCode: "VBA",
       bankName: "Agribank",
       accountNumber: "6100205804885",
